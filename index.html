@@ -1,0 +1,1226 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مستشفياتنا الطبية | الرعاية الصحية المتكاملة</title>
+    <!-- مكتبة الأيقونات (Font Awesome) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f8fafc;
+            color: #333;
+            direction: rtl;
+            text-align: right;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        /* شريط الطوارئ والتواصل العلوي */
+        .top-bar {
+            background-color: #0f172a;
+            color: #94a3b8;
+            padding: 8px 0;
+            font-size: 13px;
+        }
+
+        .top-bar-container {
+            width: 92%;
+            max-width: 1200px;
+            margin: auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .top-bar-info {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+        }
+
+        .top-bar-info span i {
+            color: #38bdf8;
+            margin-left: 5px;
+        }
+
+        .whatsapp-top-btn {
+            background-color: #25d366;
+            color: white;
+            padding: 4px 12px;
+            border-radius: 15px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 12px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            transition: 0.3s;
+        }
+
+        .whatsapp-top-btn:hover {
+            background-color: #20ba5a;
+        }
+
+        /* الهيدر الرئيسي */
+        header {
+            background-color: #ffffff;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .container {
+            width: 92%;
+            max-width: 1200px;
+            margin: auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 0;
+        }
+
+        .logo span {
+            color: #0056b3;
+            font-size: 22px;
+            font-weight: bold;
+        }
+
+        .desktop-menu {
+            list-style: none;
+            display: flex;
+            gap: 25px;
+        }
+
+        .desktop-menu li a {
+            text-decoration: none;
+            color: #475569;
+            font-weight: 600;
+            font-size: 15px;
+            transition: 0.3s;
+        }
+
+        .desktop-menu li a:hover {
+            color: #0056b3;
+        }
+
+        .header-btns {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .btn {
+            padding: 8px 16px;
+            border-radius: 20px;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: bold;
+            transition: 0.3s;
+            white-space: nowrap;
+            cursor: pointer;
+            border: none;
+        }
+
+        .btn-primary {
+            background-color: #0056b3;
+            color: #fff;
+        }
+
+        .btn-primary:hover {
+            background-color: #004085;
+        }
+
+        .btn-outline {
+            border: 1px solid #0056b3;
+            color: #0056b3;
+            background: transparent;
+        }
+
+        .btn-outline:hover {
+            background-color: #0056b3;
+            color: #fff;
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            font-size: 22px;
+            cursor: pointer;
+            color: #0056b3;
+            background: none;
+            border: none;
+        }
+
+        /* القائمة الجانبية للموبايل */
+        .mobile-sidebar {
+            position: fixed;
+            top: 0;
+            right: -280px;
+            width: 280px;
+            height: 100%;
+            background-color: #fff;
+            box-shadow: -5px 0 15px rgba(0,0,0,0.1);
+            z-index: 2000;
+            transition: 0.3s ease-in-out;
+            padding: 20px;
+        }
+
+        .mobile-sidebar.active {
+            right: 0;
+        }
+
+        .close-btn {
+            font-size: 26px;
+            cursor: pointer;
+            color: #333;
+            background: none;
+            border: none;
+            float: left;
+            margin-bottom: 10px;
+        }
+
+        .mobile-links {
+            list-style: none;
+            margin-top: 40px;
+        }
+
+        .mobile-links li {
+            margin-bottom: 18px;
+            border-bottom: 1px solid #f1f1f1;
+            padding-bottom: 10px;
+        }
+
+        .mobile-links li a {
+            text-decoration: none;
+            color: #333;
+            font-size: 16px;
+            font-weight: 600;
+            display: block;
+        }
+
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.5);
+            z-index: 1500;
+            display: none;
+        }
+
+        .overlay.active {
+            display: block;
+        }
+
+        /* قسم الهيرو */
+        .hero {
+            background: linear-gradient(rgba(0, 86, 179, 0.9), rgba(0, 86, 179, 0.8)), url('https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&w=1200&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            text-align: center;
+            padding: 80px 15px;
+        }
+
+        .hero h1 {
+            font-size: 32px;
+            margin-bottom: 15px;
+            line-height: 1.4;
+        }
+
+        .hero p {
+            font-size: 16px;
+            margin-bottom: 25px;
+            max-width: 650px;
+            margin-left: auto;
+            margin-right: auto;
+            line-height: 1.6;
+            color: #e2e8f0;
+        }
+
+        /* الأطباء */
+        .section-padding {
+            padding: 60px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 40px;
+            color: #0056b3;
+            font-size: 26px;
+        }
+
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 25px;
+            width: 92%;
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        .doctor-card {
+            background: #fff;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            overflow: hidden;
+            text-align: center;
+            transition: 0.3s;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.02);
+        }
+
+        .doctor-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px rgba(0,0,0,0.08);
+        }
+
+        .doctor-img-container {
+            width: 100%;
+            height: 220px;
+            overflow: hidden;
+            background: #e2e8f0;
+        }
+
+        .doctor-img-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .doctor-info {
+            padding: 20px;
+        }
+
+        .doctor-info h3 {
+            font-size: 18px;
+            color: #333;
+            margin-bottom: 5px;
+        }
+
+        .doctor-info p {
+            color: #0056b3;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .doctor-fee {
+            color: #64748b;
+            font-size: 13px;
+            margin-bottom: 15px;
+        }
+
+        /* قسم الميزات */
+        .features-section {
+            background-color: #fff;
+            padding: 50px 0;
+            border-top: 1px solid #e2e8f0;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            width: 92%;
+            max-width: 1200px;
+            margin: auto;
+            text-align: center;
+        }
+
+        .feature-box i {
+            font-size: 35px;
+            color: #0056b3;
+            margin-bottom: 15px;
+        }
+
+        .feature-box h4 {
+            font-size: 18px;
+            margin-bottom: 10px;
+            color: #1e293b;
+        }
+
+        .feature-box p {
+            color: #64748b;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        /* صفحات عامة */
+        .page-section {
+            display: none;
+            padding: 50px 0;
+            min-height: 85vh;
+        }
+
+        .form-box {
+            width: 90%;
+            max-width: 500px;
+            margin: auto;
+            background: #ffffff;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            border: 1px solid #e2e8f0;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            font-weight: 600;
+            font-size: 14px;
+            color: #333;
+        }
+
+        .form-group input, .form-group select {
+            padding: 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            font-size: 14px;
+            outline: none;
+            transition: 0.3s;
+        }
+
+        .form-group input:focus, .form-group select:focus {
+            border-color: #0056b3;
+            box-shadow: 0 0 5px rgba(0,86,179,0.2);
+        }
+
+        /* بروفايل المريض */
+        .profile-container {
+            width: 92%;
+            max-width: 800px;
+            margin: auto;
+            background: #fff;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+
+        /* لوحة تحكم الأدمن */
+        .admin-section {
+            display: none;
+            padding: 40px 0;
+            background-color: #0f172a;
+            color: #fff;
+            min-height: 100vh;
+        }
+
+        .admin-container {
+            width: 92%;
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        .admin-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            border-bottom: 1px solid #1e293b;
+            padding-bottom: 15px;
+        }
+
+        .admin-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background-color: #1e293b;
+            padding: 20px;
+            border-radius: 8px;
+            text-align: center;
+            border-right: 4px solid #38bdf8;
+        }
+
+        .stat-card p {
+            color: #94a3b8;
+            font-size: 14px;
+        }
+
+        .stat-card h3 {
+            font-size: 24px;
+            margin-top: 5px;
+            color: #38bdf8;
+        }
+
+        .admin-table-wrapper {
+            background-color: #1e293b;
+            border-radius: 8px;
+            overflow-x: auto;
+            padding: 20px;
+            margin-bottom: 30px;
+        }
+
+        .admin-table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: right;
+        }
+
+        .admin-table th, .admin-table td {
+            padding: 12px 15px;
+            border-bottom: 1px solid #334155;
+            font-size: 14px;
+        }
+
+        .admin-table th {
+            color: #94a3b8;
+        }
+
+        .badge-pending { background-color: rgba(234, 179, 8, 0.2); color: #eab308; padding: 4px 10px; border-radius: 12px; font-size: 12px; font-weight: bold; }
+        .badge-active { background-color: rgba(40, 199, 111, 0.2); color: #28c76f; padding: 4px 10px; border-radius: 12px; font-size: 12px; font-weight: bold; }
+        .badge-rejected { background-color: rgba(239, 68, 68, 0.2); color: #ef4444; padding: 4px 10px; border-radius: 12px; font-size: 12px; font-weight: bold; }
+
+        .btn-approve { background-color: #10b981; color: white; border: none; padding: 5px 10px; border-radius: 5px; cursor: pointer; font-size: 12px; }
+        .btn-reject { background-color: #ef4444; color: white; border: none; padding: 5px 10px; border-radius: 5px; cursor: pointer; font-size: 12px; }
+
+        /* تصميم المساعد الذكي AI Chatbot عائم */
+        .ai-chat-widget {
+            position: fixed;
+            bottom: 25px;
+            left: 25px;
+            z-index: 9999;
+        }
+
+        .ai-chat-btn {
+            background: linear-gradient(135deg, #0056b3, #38bdf8);
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 26px;
+            box-shadow: 0 4px 15px rgba(0,86,179,0.3);
+            cursor: pointer;
+            transition: 0.3s;
+            border: none;
+        }
+
+        .ai-chat-btn:hover {
+            transform: scale(1.08);
+        }
+
+        .ai-chat-box {
+            position: absolute;
+            bottom: 75px;
+            left: 0;
+            width: 330px;
+            height: 440px;
+            background: #fff;
+            border-radius: 16px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+            display: none;
+            flex-direction: column;
+            overflow: hidden;
+            border: 1px solid #e2e8f0;
+        }
+
+        .ai-chat-box.active {
+            display: flex;
+        }
+
+        .ai-chat-header {
+            background: #0056b3;
+            color: white;
+            padding: 12px 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        .ai-chat-body {
+            flex: 1;
+            padding: 12px;
+            overflow-y: auto;
+            background: #f8fafc;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            font-size: 13px;
+        }
+
+        .ai-msg {
+            max-width: 80%;
+            padding: 10px 12px;
+            border-radius: 10px;
+            line-height: 1.4;
+        }
+
+        .ai-msg.bot {
+            background: #e2e8f0;
+            color: #333;
+            align-self: flex-start;
+            border-bottom-right-radius: 2px;
+        }
+
+        .ai-msg.user {
+            background: #0056b3;
+            color: white;
+            align-self: flex-end;
+            border-bottom-left-radius: 2px;
+        }
+
+        .ai-chat-footer {
+            padding: 10px;
+            background: white;
+            border-top: 1px solid #e2e8f0;
+            display: flex;
+            gap: 8px;
+        }
+
+        .ai-chat-footer input {
+            flex: 1;
+            padding: 8px 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 20px;
+            outline: none;
+            font-size: 13px;
+        }
+
+        .ai-chat-footer button {
+            background: #0056b3;
+            color: white;
+            border: none;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .ai-suggestions {
+            display: flex;
+            gap: 5px;
+            flex-wrap: wrap;
+            margin-top: 5px;
+        }
+
+        .chip {
+            background: #e0f2fe;
+            color: #0056b3;
+            padding: 4px 8px;
+            border-radius: 12px;
+            font-size: 11px;
+            cursor: pointer;
+            border: 1px solid #bae6fd;
+        }
+
+        footer {
+            background-color: #0f172a;
+            color: #94a3b8;
+            padding: 25px 0;
+            text-align: center;
+            font-size: 13px;
+            border-top: 1px solid #1e293b;
+        }
+
+        @media(max-width: 900px) {
+            .desktop-menu, .header-btns { display: none; }
+            .mobile-menu-btn { display: block; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- شريط علوي للطوارئ وخدمة العملاء والواتساب -->
+    <div class="top-bar">
+        <div class="top-bar-container">
+            <div class="top-bar-info">
+                <span><i class="fa-solid fa-phone-volume"></i> الطوارئ: <strong>19999</strong></span>
+                <span><i class="fa-solid fa-clock"></i> العمل: يومياً 9 ص - 10 م</span>
+            </div>
+            <div>
+                <a href="https://wa.me/201000000000" target="_blank" class="whatsapp-top-btn">
+                    <i class="fa-brands fa-whatsapp" style="font-size: 15px;"></i> استشارة فورية واتساب
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- الهيدر الرئيسي -->
+    <header>
+        <div class="container">
+            <div class="logo">
+                <span>مستشفياتنا الطبية</span>
+            </div>
+            
+            <ul class="desktop-menu">
+                <li><a href="#" class="nav-home">الرئيسية</a></li>
+                <li><a href="#doctorsSection">نخبة الأطباء</a></li>
+                <li><a href="#" class="openProfileBtn">بروفايل المريض وحجوزاتي</a></li>
+                <li><a href="#" class="openBookingBtn">حجز موعد</a></li>
+            </ul>
+
+            <div class="header-btns">
+                <button class="btn btn-primary openBookingBtn">احجز موعدك الآن</button>
+            </div>
+
+            <button class="mobile-menu-btn" id="openMenu">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- القائمة الجانبية للموبايل -->
+    <div class="mobile-sidebar" id="mobileSidebar">
+        <button class="close-btn" id="closeMenu">&times;</button>
+        <ul class="mobile-links">
+            <li><a href="#" class="nav-home mobile-close">الرئيسية</a></li>
+            <li><a href="#doctorsSection" class="mobile-close">نخبة الأطباء</a></li>
+            <li><a href="#" class="openProfileBtn mobile-close">بروفايل المريض وحجوزاتي</a></li>
+            <li><a href="#" class="openBookingBtn mobile-close" style="color: #0056b3;">حجز موعد أونلاين</a></li>
+        </ul>
+    </div>
+    <div class="overlay" id="overlay"></div>
+
+    <!-- المحتوى الرئيسي (الصفحة الرئيسية) -->
+    <div id="websiteContent">
+        <section class="hero">
+            <div class="container" style="flex-direction: column;">
+                <h1>رعاية صحية متكاملة تليق بصحتك وصحة عائلتك</h1>
+                <p>نخبة من أفضل الاستشاريين والأخصائيين بأحدث التجهيزات الطبية. احجز كشفك بكل سهولة وتابع مواعيدك من مكان واحد.</p>
+                <div style="display: flex; gap: 15px; justify-content: center; flex-wrap: wrap;">
+                    <button class="btn btn-primary openBookingBtn" style="background: white; color: #0056b3; padding: 12px 25px;">احجز موعدك الآن</button>
+                    <a href="https://wa.me/201000000000" target="_blank" class="btn" style="background: #25d366; color: white; padding: 12px 25px; text-decoration: none;">تواصل عبر واتساب</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- قسم ميزات تجذب العملاء -->
+        <section class="features-section">
+            <div class="features-grid">
+                <div class="feature-box">
+                    <i class="fa-solid fa-user-doctor"></i>
+                    <h4>أطباء معتمدون</h4>
+                    <p>نخبة من أساتذة الاستشاريين في كافة التخصصات الطبية.</p>
+                </div>
+                <div class="feature-box">
+                    <i class="fa-solid fa-calendar-check"></i>
+                    <h4>حجز فوري وسريع</h4>
+                    <p>احجز موعدك أونلاين وتابع حالة طلبك برقم هاتفك فوراً.</p>
+                </div>
+                <div class="feature-box">
+                    <i class="fa-solid fa-headset"></i>
+                    <h4>دعم طوارئ 24/7</h4>
+                    <p>خدمة عملاء وطوارئ متاحة على مدار الساعة لخدمتكم.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- قسم الأطباء ديناميكي -->
+        <section class="section-padding" id="doctorsSection">
+            <h2 class="section-title">نخبة أطبائنا المتخصصين</h2>
+            <div class="cards-grid" id="doctorsGridContainer"></div>
+        </section>
+    </div>
+
+    <!-- 1. صفحة حجز موعد -->
+    <section class="page-section" id="bookingSection">
+        <div class="form-box">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                <h2 style="color: #0056b3; font-size: 20px;"><i class="fa-solid fa-calendar-plus"></i> حجز موعد أونلاين</h2>
+                <button class="btn btn-outline" id="closeBookingBtn" style="padding: 4px 8px; font-size: 11px;">إلغاء</button>
+            </div>
+            <form id="bookingForm">
+                <div class="form-group">
+                    <label>الاسم الكامل</label>
+                    <input type="text" id="patientName" placeholder="اكتب اسمك ثلاثي" required>
+                </div>
+                <div class="form-group">
+                    <label>رقم الهاتف (للدخول للبروفايل والمتابعة)</label>
+                    <input type="tel" id="patientPhone" placeholder="010xxxxxxxx" required>
+                </div>
+                <div class="form-group">
+                    <label>اختر الطبيب المعالج وسعر الكشف</label>
+                    <select id="patientDoctorSelect" required>
+                        <option value="">اختر الطبيب المناسب...</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>التاريخ المفضل</label>
+                    <input type="date" id="patientDate" required>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%; padding: 12px;">تأكيد وإرسال طلب الحجز</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- 2. بروفايل المريض الذكي -->
+    <section class="page-section" id="profileSection">
+        <div class="profile-container">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 25px; border-bottom: 1px solid #e2e8f0; padding-bottom: 15px;">
+                <h2 style="color: #0056b3; font-size: 22px;"><i class="fa-solid fa-id-card"></i> بروفايل المريض وحجوزاتي</h2>
+                <button class="btn btn-outline" id="closeProfileBtn" style="padding: 5px 12px; font-size: 12px;">العودة للرئيسية</button>
+            </div>
+
+            <div id="profileLoginForm" style="max-width: 400px; margin: auto; padding: 20px 0;">
+                <p style="color: #64748b; font-size: 14px; margin-bottom: 15px; text-align: center;">أدخل رقم هاتفك المسجل لعرض مواعيدك وبروفايلك الشخصي:</p>
+                <form id="checkProfileForm" style="display: flex; gap: 10px;">
+                    <input type="tel" id="loginPhoneInput" placeholder="010xxxxxxxx" required style="flex: 1; padding: 10px; border: 1px solid #cbd5e1; border-radius: 8px; outline: none;">
+                    <button type="submit" class="btn btn-primary">عرض بروفايلي</button>
+                </form>
+            </div>
+
+            <div id="profileDataView" style="display: none;">
+                <div style="background: #f1f7fc; padding: 15px; border-radius: 8px; margin-bottom: 20px;">
+                    <h3 id="profilePatientName" style="color: #0056b3; font-size: 18px; margin-bottom: 5px;">مرحباً بك</h3>
+                    <p style="color: #555; font-size: 14px;">رقم الهاتف: <span id="profilePatientPhoneVal" style="font-weight: bold;"></span></p>
+                </div>
+
+                <h4 style="margin-bottom: 15px; font-size: 16px; color: #333;">سجل حجوزاتك الطبية:</h4>
+                <div class="admin-table-wrapper" style="background: #fff; border: 1px solid #e2e8f0; padding: 0;">
+                    <table class="admin-table" style="color: #333;">
+                        <thead>
+                            <tr style="background: #f8fafc;">
+                                <th style="color: #475569;">الطبيب المعالج</th>
+                                <th style="color: #475569;">التاريخ</th>
+                                <th style="color: #475569;">قيمة الكشف</th>
+                                <th style="color: #475569;">حالة الحجز</th>
+                            </tr>
+                        </thead>
+                        <tbody id="clientBookingsListBody"></tbody>
+                    </table>
+                </div>
+                <button class="btn btn-outline" id="logoutProfileBtn" style="margin-top: 20px; font-size: 12px;">تسجيل خروج / البحث برقم آخر</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. لوحة تحكم الأدمن (مخفية تماماً) -->
+    <section class="admin-section" id="adminSection">
+        <div class="admin-container">
+            <div class="admin-header">
+                <h2><i class="fa-solid fa-gauge-high"></i> لوحة تحكم الإدارة والأرباح</h2>
+                <button class="btn btn-outline" id="closeAdminBtn" style="color: #fff; border-color: #fff;"><i class="fa-solid fa-arrow-right"></i> الخروج</button>
+            </div>
+
+            <div class="admin-stats">
+                <div class="stat-card">
+                    <p>إجمالي الأرباح المتوقعة (المؤكدة)</p>
+                    <h3 id="totalRevenue">0 ج.م</h3>
+                </div>
+                <div class="stat-card">
+                    <p>الطلبات الجديدة (قيد الانتظار)</p>
+                    <h3 id="pendingCount">0</h3>
+                </div>
+                <div class="stat-card">
+                    <p>الحجوزات المؤكدة</p>
+                    <h3 id="approvedCount">0</h3>
+                </div>
+                <div class="stat-card">
+                    <p>إجمالي الأطباء</p>
+                    <h3 id="doctorsCount">0</h3>
+                </div>
+            </div>
+
+            <div class="admin-table-wrapper" style="margin-bottom: 30px;">
+                <h3 style="margin-bottom: 15px; font-size: 18px;"><i class="fa-solid fa-user-plus"></i> إضافة طبيب جديد وتحديد سعر الكشف</h3>
+                <form id="addDoctorForm" style="display: flex; gap: 15px; flex-wrap: wrap; align-items: flex-end;">
+                    <div class="form-group" style="flex: 1; min-width: 160px; margin-bottom: 0;">
+                        <label style="color: #cbd5e1;">اسم الطبيب</label>
+                        <input type="text" id="docName" placeholder="د. أحمد..." required style="background: #0f172a; color: #fff; border-color: #334155;">
+                    </div>
+                    <div class="form-group" style="flex: 1; min-width: 160px; margin-bottom: 0;">
+                        <label style="color: #cbd5e1;">التخصص</label>
+                        <input type="text" id="docDept" placeholder="باطنة، أطفال..." required style="background: #0f172a; color: #fff; border-color: #334155;">
+                    </div>
+                    <div class="form-group" style="flex: 1; min-width: 140px; margin-bottom: 0;">
+                        <label style="color: #cbd5e1;">سعر الكشف (ج.م)</label>
+                        <input type="number" id="docPrice" placeholder="300" required style="background: #0f172a; color: #fff; border-color: #334155;">
+                    </div>
+                    <div class="form-group" style="flex: 1; min-width: 180px; margin-bottom: 0;">
+                        <label style="color: #cbd5e1;">رابط الصورة (URL)</label>
+                        <input type="url" id="docImg" placeholder="https://image.jpg" required style="background: #0f172a; color: #fff; border-color: #334155;">
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="padding: 12px 20px; height: 42px;">حفظ الطبيب</button>
+                </form>
+            </div>
+
+            <div class="admin-table-wrapper">
+                <h3 style="margin-bottom: 15px; font-size: 18px;">متابعة طلبات العملاء واعتمادها</h3>
+                <table class="admin-table">
+                    <thead>
+                        <tr>
+                            <th>اسم المريض</th>
+                            <th>رقم الهاتف</th>
+                            <th>الطبيب المعالج</th>
+                            <th>التاريخ</th>
+                            <th>قيمة الكشف</th>
+                            <th>الحالة</th>
+                            <th>الإدارة</th>
+                        </tr>
+                    </thead>
+                    <tbody id="adminTableBody"></tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- المساعد الذكي AI Chatbot (عائم للعملاء) -->
+    <div class="ai-chat-widget">
+        <button class="ai-chat-btn" id="aiChatToggle">
+            <i class="fa-solid fa-robot"></i>
+        </button>
+        <div class="ai-chat-box" id="aiChatBox">
+            <div class="ai-chat-header">
+                <span><i class="fa-solid fa-wand-magic-sparkles"></i> مساعد المستشفى الذكي</span>
+                <button id="aiCloseChat" style="background:none; border:none; color:white; cursor:pointer; font-size:16px;">&times;</button>
+            </div>
+            <div class="ai-chat-body" id="aiChatBody">
+                <div class="ai-msg bot">
+                    أهلاً بك! أنا مساعد العيادة الذكي 🤖. كيف يمكنني مساعدتك اليوم؟
+                    <div class="ai-suggestions">
+                        <span class="chip" onclick="sendAiQuick('من هم الأطباء؟')">من هم الأطباء؟</span>
+                        <span class="chip" onclick="sendAiQuick('مواعيد العمل')">مواعيد العمل</span>
+                        <span class="chip" onclick="sendAiQuick('كيف أحجز؟')">كيف أحجز؟</span>
+                    </div>
+                </div>
+            </div>
+            <div class="ai-chat-footer">
+                <input type="text" id="aiUserInput" placeholder="اكتب سؤالك هنا...">
+                <button id="aiSendBtn"><i class="fa-solid fa-paper-plane"></i></button>
+            </div>
+        </div>
+    </div>
+
+    <!-- الفوتر (اضغط مرتين بسرعة هنا لفتح لوحة الأدمن المخفية) -->
+    <footer>
+        <p id="secretAdminTrigger" style="cursor: pointer; display: inline-block;" title="اضغط مرتين لفتح لوحة الإدارة">
+            جميع الحقوق محفوظة &copy; 2026 مستشفياتنا الطبية | خدمة العملاء والطوارئ متاحة 24 ساعة
+        </p>
+    </footer>
+
+    <!-- الجافاسكريبت المتكامل -->
+    <script>
+        let doctorsList = [
+            { id: 1, name: "د. سامح عبد الله", dept: "الباطنة والجهاز الهضمي", price: 300, img: "https://images.unsplash.com/photo-1622253692010-333f2da6031d?auto=format&fit=crop&w=500&q=80" },
+            { id: 2, name: "د. رانيا حسن", dept: "الأطفال والوليد", price: 250, img: "https://images.unsplash.com/photo-1594824813587-9b581023a1a6?auto=format&fit=crop&w=500&q=80" },
+            { id: 3, name: "د. مصطفى كمال", dept: "العظام والمفاصل", price: 350, img: "https://images.unsplash.com/photo-1537368910025-700350fe46c7?auto=format&fit=crop&w=500&q=80" }
+        ];
+
+        let bookingsList = [
+            { id: 101, name: "أحمد محمود علي", phone: "01012345678", doctor: "د. سامح عبد الله (الباطنة والجهاز الهضمي)", price: 300, date: "2026-08-01", status: "approved" },
+            { id: 102, name: "سارة محمد إبراهيم", phone: "01198765432", doctor: "د. رانيا حسن (الأطفال والوليد)", price: 250, date: "2026-08-02", status: "pending" }
+        ];
+
+        const openMenuBtn = document.getElementById('openMenu');
+        const closeMenuBtn = document.getElementById('closeMenu');
+        const mobileSidebar = document.getElementById('mobileSidebar');
+        const overlay = document.getElementById('overlay');
+
+        const websiteContent = document.getElementById('websiteContent');
+        const bookingSection = document.getElementById('bookingSection');
+        const profileSection = document.getElementById('profileSection');
+        const adminSection = document.getElementById('adminSection');
+
+        openMenuBtn.addEventListener('click', () => { mobileSidebar.classList.add('active'); overlay.classList.add('active'); });
+        closeMenuBtn.addEventListener('click', () => { mobileSidebar.classList.remove('active'); overlay.classList.remove('active'); });
+        overlay.addEventListener('click', () => { 
+            mobileSidebar.classList.remove('active'); 
+            overlay.classList.remove('active'); 
+        });
+
+        function hideAllSections() {
+            websiteContent.style.display = 'none';
+            bookingSection.style.display = 'none';
+            profileSection.style.display = 'none';
+            adminSection.style.display = 'none';
+            mobileSidebar.classList.remove('active');
+            overlay.classList.remove('active');
+            window.scrollTo(0, 0);
+        }
+
+        function renderDoctorsOnWebsite() {
+            const grid = document.getElementById('doctorsGridContainer');
+            grid.innerHTML = '';
+            doctorsList.forEach(doc => {
+                const card = document.createElement('div');
+                card.className = 'doctor-card';
+                card.innerHTML = `
+                    <div class="doctor-img-container">
+                        <img src="${doc.img}" alt="${doc.name}">
+                    </div>
+                    <div class="doctor-info">
+                        <h3>${doc.name}</h3>
+                        <p>${doc.dept}</p>
+                        <div class="doctor-fee"><i class="fa-solid fa-money-bill-wave"></i> سعر الكشف: ${doc.price} ج.م</div>
+                        <button class="btn btn-outline openBookingBtn" style="width: 100%;">احجز موعد مع الطبيب</button>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+
+            document.querySelectorAll('.openBookingBtn').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    hideAllSections();
+                    bookingSection.style.display = 'block';
+                    populateDoctorDropdown();
+                });
+            });
+        }
+
+        document.querySelectorAll('.nav-home').forEach(item => {
+            item.addEventListener('click', (e) => {
+                e.preventDefault();
+                hideAllSections();
+                websiteContent.style.display = 'block';
+            });
+        });
+
+        // طريقة الأدمن المخفية: دبل كليك في الفوتر
+        document.getElementById('secretAdminTrigger').addEventListener('dblclick', () => {
+            let pass = prompt("أدخل كلمة مرور الإدارة السرية:");
+            if(pass === "12345") {
+                hideAllSections();
+                adminSection.style.display = 'block';
+                renderAdminData();
+            } else if(pass !== null) {
+                alert("كلمة المرور غير صحيحة!");
+            }
+        });
+
+        document.getElementById('closeAdminBtn').addEventListener('click', () => { hideAllSections(); websiteContent.style.display = 'block'; });
+
+        // الحجز
+        function populateDoctorDropdown() {
+            const select = document.getElementById('patientDoctorSelect');
+            select.innerHTML = '<option value="">اختر الطبيب المناسب...</option>';
+            doctorsList.forEach(doc => {
+                const opt = document.createElement('option');
+                opt.value = JSON.stringify({name: doc.name, dept: doc.dept, price: doc.price});
+                opt.textContent = `${doc.name} - ${doc.dept} (${doc.price} ج.م)`;
+                select.appendChild(opt);
+            });
+        }
+        document.getElementById('closeBookingBtn').addEventListener('click', () => { hideAllSections(); websiteContent.style.display = 'block'; });
+
+        document.getElementById('bookingForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const docData = JSON.parse(document.getElementById('patientDoctorSelect').value);
+            const newBooking = {
+                id: Date.now(),
+                name: document.getElementById('patientName').value,
+                phone: document.getElementById('patientPhone').value,
+                doctor: `${docData.name} (${docData.dept})`,
+                price: docData.price,
+                date: document.getElementById('patientDate').value,
+                status: 'pending'
+            };
+            bookingsList.push(newBooking);
+            
+            // تم تعديل الرسالة لتكون نظيفة بدون جملة الانتقال لبروفايل المريض
+            alert('تم إرسال طلب حجزك بنجاح! سنتواصل معك قريباً لتأكيد الموعد.');
+            
+            document.getElementById('bookingForm').reset();
+            hideAllSections();
+            websiteContent.style.display = 'block';
+        });
+
+        // بروفايل المريض
+        document.querySelectorAll('.openProfileBtn').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                e.preventDefault();
+                hideAllSections();
+                profileSection.style.display = 'block';
+                document.getElementById('profileLoginForm').style.display = 'block';
+                document.getElementById('profileDataView').style.display = 'none';
+                document.getElementById('checkProfileForm').reset();
+            });
+        });
+        document.getElementById('closeProfileBtn').addEventListener('click', () => { hideAllSections(); websiteContent.style.display = 'block'; });
+        document.getElementById('logoutProfileBtn').addEventListener('click', () => {
+            document.getElementById('profileLoginForm').style.display = 'block';
+            document.getElementById('profileDataView').style.display = 'none';
+        });
+
+        document.getElementById('checkProfileForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const phoneVal = document.getElementById('loginPhoneInput').value.trim();
+            const clientBookings = bookingsList.filter(b => b.phone === phoneVal);
+
+            document.getElementById('profileLoginForm').style.display = 'none';
+            document.getElementById('profileDataView').style.display = 'block';
+            document.getElementById('profilePatientName').innerText = `أهلاً بك، ${clientBookings.length > 0 ? clientBookings[0].name : 'زائرنا الكريم'}`;
+            document.getElementById('profilePatientPhoneVal').innerText = phoneVal;
+
+            const tbody = document.getElementById('clientBookingsListBody');
+            tbody.innerHTML = '';
+            if(clientBookings.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="4" style="text-align: center; color: #64748b; padding: 15px;">لا توجد أي حجوزات مسجلة برقم الهاتف هذا حالياً.</td></tr>`;
+            } else {
+                clientBookings.forEach(b => {
+                    let statusText = b.status === 'pending' ? 'قيد المراجعة' : (b.status === 'approved' ? 'مؤكد ✅' : 'مرفوض ❌');
+                    let badgeCls = b.status === 'pending' ? 'badge-pending' : (b.status === 'approved' ? 'badge-active' : 'badge-rejected');
+                    const tr = document.createElement('tr');
+                    tr.innerHTML = `
+                        <td>${b.doctor}</td>
+                        <td>${b.date}</td>
+                        <td>${b.price} ج.م</td>
+                        <td><span class="${badgeCls}">${statusText}</span></td>
+                    `;
+                    tbody.appendChild(tr);
+                });
+            }
+        });
+
+        // لوحة الأدمن والأرباح
+        function renderAdminData() {
+            const tbody = document.getElementById('adminTableBody');
+            tbody.innerHTML = '';
+            let totalRev = 0;
+
+            bookingsList.forEach((b) => {
+                if(b.status === 'approved') {
+                    totalRev += Number(b.price);
+                }
+
+                let statusHtml = '';
+                let actionHtml = '';
+
+                if(b.status === 'pending') {
+                    statusHtml = '<span class="badge-pending">قيد الانتظار</span>';
+                    actionHtml = `
+                        <div style="display: flex; gap: 5px;">
+                            <button class="btn-approve" onclick="updateBookingStatus(${b.id}, 'approved')">موافقة</button>
+                            <button class="btn-reject" onclick="updateBookingStatus(${b.id}, 'rejected')">رفض</button>
+                        </div>
+                    `;
+                } else if(b.status === 'approved') {
+                    statusHtml = '<span class="badge-active">مؤكد</span>';
+                    actionHtml = '<span style="color: #10b981; font-weight: bold;">معتمد</span>';
+                } else {
+                    statusHtml = '<span class="badge-rejected">مرفوض</span>';
+                    actionHtml = '<span style="color: #ef4444; font-weight: bold;">ملغي</span>';
+                }
+
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td>${b.name}</td>
+                    <td>${b.phone}</td>
+                    <td>${b.doctor}</td>
+                    <td>${b.date}</td>
+                    <td>${b.price} ج.م</td>
+                    <td>${statusHtml}</td>
+                    <td>${actionHtml}</td>
+                `;
+                tbody.appendChild(tr);
+            });
+
+            document.getElementById('totalRevenue').innerText = `${totalRev} ج.م`;
+            document.getElementById('pendingCount').innerText = bookingsList.filter(x => x.status === 'pending').length;
+            document.getElementById('approvedCount').innerText = bookingsList.filter(x => x.status === 'approved').length;
+            document.getElementById('doctorsCount').innerText = doctorsList.length;
+        }
+
+        function updateBookingStatus(id, newStatus) {
+            const target = bookingsList.find(x => x.id === id);
+            if(target) {
+                target.status = newStatus;
+                renderAdminData();
+            }
+        }
+
+        document.getElementById('addDoctorForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const name = document.getElementById('docName').value;
+            const dept = document.getElementById('docDept').value;
+            const price = Number(document.getElementById('docPrice').value);
+            const img = document.getElementById('docImg').value;
+
+            doctorsList.push({ id: Date.now(), name, dept, price, img });
+            alert(`تم إضافة الطبيب (${name}) بنجاح!`);
+            document.getElementById('addDoctorForm').reset();
+            renderDoctorsOnWebsite();
+            renderAdminData();
+        });
+
+        // المساعد الذكي AI Chatbot
+        const aiToggle = document.getElementById('aiChatToggle');
+        const aiBox = document.getElementById('aiChatBox');
+        const aiClose = document.getElementById('aiCloseChat');
+        const aiBody = document.getElementById('aiChatBody');
+        const aiInput = document.getElementById('aiUserInput');
+        const aiSend = document.getElementById('aiSendBtn');
+
+        aiToggle.addEventListener('click', () => { aiBox.classList.toggle('active'); });
+        aiClose.addEventListener('click', () => { aiBox.classList.remove('active'); });
+
+        function appendMessage(text, sender) {
+            const msgDiv = document.createElement('div');
+            msgDiv.className = `ai-msg ${sender}`;
+            msgDiv.innerHTML = text;
+            aiBody.appendChild(msgDiv);
+            aiBody.scrollTop = aiBody.scrollHeight;
+        }
+
+        function handleAiResponse(userText) {
+            let reply = "عذراً، لم أفهم سؤالك جيداً. يمكنك حجز موعد مباشر من زر (احجز موعد) أو الاتصال بالطوارئ على 19999.";
+            let lower = userText.toLowerCase();
+
+            if(lower.includes('أطباء') || lower.includes('دكتور') || lower.includes('مين الأطباء')) {
+                let docNames = doctorsList.map(d => `${d.name} (${d.dept}) - ${d.price} ج.م`).join('<br>');
+                reply = `الأطباء المتواجدون حالياً:<br>${docNames}<br><br>هل تريد حجز موعد مع أحدهم؟`;
+            } else if(lower.includes('مواعيد') || lower.includes('متى') || lower.includes('ساعات')) {
+                reply = "نعمل يومياً من الساعة 9:00 صباحاً وحتى 10:00 مساءً، وخدمة الطوارئ متاحة 24 ساعة.";
+            } else if(lower.includes('حجز') || lower.includes('احجز') || lower.includes('كشف')) {
+                reply = `يسعدني مساعدتك في الحجز! اضغط على الزر أدناه للانتقال لصفحة الحجز الفوري:<br><br><button class="btn btn-primary" style="padding:6px 12px; font-size:11px;" onclick="document.querySelector('.openBookingBtn').click(); aiBox.classList.remove('active');">الانتقال لصفحة الحجز</button>`;
+            } else if(lower.includes('مرحبا') || lower.includes('السلام') || lower.includes('أهلاً')) {
+                reply = "أهلاً بك يا فندم! كيف يمكنني مساعدتك في العيادة الطبية اليوم؟";
+            }
+
+            setTimeout(() => {
+                appendMessage(reply, 'bot');
+            }, 500);
+        }
+
+        function processUserMessage() {
+            let text = aiInput.value.trim();
+            if(!text) return;
+            appendMessage(text, 'user');
+            aiInput.value = '';
+            handleAiResponse(text);
+        }
+
+        window.sendAiQuick = function(txt) {
+            appendMessage(txt, 'user');
+            handleAiResponse(txt);
+        };
+
+        aiSend.addEventListener('click', processUserMessage);
+        aiInput.addEventListener('keypress', (e) => {
+            if(e.key === 'Enter') processUserMessage();
+        });
+
+        renderDoctorsOnWebsite();
+    </script>
+
+</body>
+</html>
